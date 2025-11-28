@@ -1,0 +1,738 @@
+MAS-EvalContributorGuide
+ AritraMazumder
+ November15,2025
+ Abstract
+ Thisguideprovidesclear instructions forall contributorstotheMAS-Evalbenchmark
+ project. Whetheryou’reontheComponentATrackorComponentBTrack, you’ll find
+ detailedtaskbreakdowns, expecteddeliverables, dependencies, and learningresources to
+ helpyousucceed.Workatyourownpaceandcommunicateopenlywithyourtracklead.
+ Contents
+ 1 ProjectOverview 3
+ 1.1 What isMAS-Eval? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+ 2 ComponentATrack 4
+ 2.1 TeamR1:Metrics&Theory(2People) . . . . . . . . . . . . . . . . . . . . . . . 4
+ 2.1.1 Weeks1-3:Phase1Metrics . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+ 2.1.2 Weeks4-7:AdvancedMetrics . . . . . . . . . . . . . . . . . . . . . . . . . 5
+ 2.1.3 Weeks8-10: Security&EconomicMetrics . . . . . . . . . . . . . . . . . . 5
+ 2.2 TeamR2:DatasetCreation(2People) . . . . . . . . . . . . . . . . . . . . . . . . 6
+ 2.2.1 Weeks1-4:FoundationDataset . . . . . . . . . . . . . . . . . . . . . . . . 6
+ 2.2.2 Weeks5-8:DatasetExpansion . . . . . . . . . . . . . . . . . . . . . . . . 7
+ 2.2.3 Weeks9-12: SyntheticGeneration&Scale . . . . . . . . . . . . . . . . . . 7
+ 2.3 TeamR3:Paper&Experiments(2People+ComponentALead) . . . . . . . . 8
+ 2.3.1 Weeks1-5:LiteratureReview&ProblemFraming . . . . . . . . . . . . . 8
+ 2.3.2 Weeks6-10:Experiments&Results . . . . . . . . . . . . . . . . . . . . . 9
+ 2.3.3 Weeks11-12:PaperFinalization . . . . . . . . . . . . . . . . . . . . . . . 9
+ 3 ComponentBTrack 11
+ 3.1 ComponentBLeadResponsibilities. . . . . . . . . . . . . . . . . . . . . . . . . . 11
+ 3.2 TeamE1:CoreHarness(2People+ComponentBLead) . . . . . . . . . . . . . 11
+ 3.2.1 Weeks1-4:Foundation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+ 3.2.2 Weeks5-8:AdvancedFeatures . . . . . . . . . . . . . . . . . . . . . . . . 12
+ 3.2.3 Weeks9-12:Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+ 3.3 TeamE2:MetricsEngine(2People) . . . . . . . . . . . . . . . . . . . . . . . . . 13
+ 3.3.1 Weeks1-2:Preparation&Architecture . . . . . . . . . . . . . . . . . . . 13
+ 3.3.2 Weeks3-6:Phase1Implementation . . . . . . . . . . . . . . . . . . . . . 14
+ 3.3.3 Weeks7-10:Phase2Implementation. . . . . . . . . . . . . . . . . . . . . 15
+ 3.3.4 Weeks11-12:Phase3&Polish . . . . . . . . . . . . . . . . . . . . . . . . 16
+ 3.4 TeamE3: Infrastructure&CI(1Person) . . . . . . . . . . . . . . . . . . . . . . 16
+ 3.4.1 Weeks1-4:RepositoryFoundation . . . . . . . . . . . . . . . . . . . . . . 16
+ 3.4.2 Weeks5-8:CI/CDIntegration . . . . . . . . . . . . . . . . . . . . . . . . 17
+ 3.4.3 Weeks9-12:ProductionMonitoring . . . . . . . . . . . . . . . . . . . . . 18
+ 3.5 TeamE4:Ecosystem&Community(1Person) . . . . . . . . . . . . . . . . . . . 18
+ 1
+3.5.1 Weeks1-4:CLI&DeveloperTools . . . . . . . . . . . . . . . . . . . . . . 18
+ 3.5.2 Weeks5-8:LeaderboardInfrastructure . . . . . . . . . . . . . . . . . . . . 19
+ 3.5.3 Weeks9-12:CommunityLaunch . . . . . . . . . . . . . . . . . . . . . . . 20
+ 4 CriticalDependencies&Handoffs 22
+ 4.1 DependencyGraph . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+ 5 Communication&Coordination 23
+ 5.1 Expectationsforthecontributors . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+ 6 FrequentlyAskedQuestions 24
+ 6.1 GeneralQuestions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+ 6.2 TechnicalQuestions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+ 6.3 ProcessQuestions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+ 7 AdditionalResources 24
+ 7.1 LearningMaterials . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+ 7.2 KeyGitHubRepositoriestoStudy . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+ 7.3 CommunityResources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+ 8 Conclusion 25
+ 2
+1 Project Overview
+ 1.1 What is MAS-Eval?
+ MAS-Eval is a comprehensive benchmark for evaluating multi-agent AI systems. It addresses
+ critical gaps in current evaluation methodologies by providing:
+ • Rigorous metrics for agent collaboration and reasoning quality
+ • CI/CD guardrails for production environments
+ • Adversarial robustness testing
+ • Real-world scenarios reflecting deployment challenges
+ • Automated failure diagnosis
+ 3
+2 Component A Track
+ Component A Track
+ The Component A Track focuses on defining evaluation metrics, creating benchmark
+ datasets, running experiments, and writing the academic paper. All work is coordinated
+ by the Component A Lead.
+ 2.1 Team R1: Metrics & Theory (2 People)
+ 2.1.1 Weeks 1-3: Phase 1 Metrics
+ Objective: Define and formalize core evaluation metrics.
+ Tasks:
+ 1. Research existing metrics in RAGAS, AgentBench, ToolBench
+ 2. Write mathematical definitions for:
+ • Task Success and Accuracy
+ • Handoff Quality Score (HQS)
+ • Cost Efficiency
+ • Latency and Throughput
+ 3. Define validation methodologies
+ 4. Create 3-5 worked examples per metric
+ Deliverable: metrics_spec_phase1.pdf (LaTeX document)
+ Critical Dependency
+ This deliverable blocks Team E2 from implementing metrics. Target completion: End
+ of Week 3.
+ Resources
+ Learning Resources:
+ • Benchmarking Multi-Agent Coordination
+ • Measuring What Matters
+ • How Should We Build A Benchmark?
+ • LLM Guidelines
+ • RAGAS Paper- RAG evaluation metrics
+ • AgentBench Paper- Agent benchmarking
+ • ToolBench Paper- Tool-use evaluation
+ • LlamaIndex Evaluation Guide
+ 4
+2.1.2 Weeks 4-7: Advanced Metrics
+ Objective: Define advanced reasoning and reliability metrics.
+ Tasks:
+ 1. Formalize deflection accuracy (when agents should refuse)
+ 2. Define hallucination detection methods
+ 3. Create coordination efficiency metrics (communication overhead, token efficiency)
+ 4. Design robustness metrics (noise injection, contextual variations)
+ 5. Write explainability and provenance metrics
+ Deliverable: metrics_spec_phase2.pdf
+ Resources
+ Learning Resources:
+ • Survey on LLM Hallucinations
+ • Retrieval Attribution Paper
+ • Chain-of-Verification Paper
+ 2.1.3 Weeks 8-10: Security & Economic Metrics
+ Objective: Design adversarial testing and game-theoretic evaluation.
+ Tasks:
+ 1. Design prompt injection resistance metrics
+ 2. Create data poisoning detection methods
+ 3. Formalize Byzantine fault tolerance metrics
+ 4. Define Nash equilibrium convergence for competitive scenarios
+ 5. Create Pareto efficiency metrics for cooperative scenarios
+ Deliverable: metrics_spec_phase3.pdf
+ Resources
+ Learning Resources:
+ • Prompt Injection Attacks
+ • LLM Security Survey
+ • Multi-Agent Systems Book
+ • Game-Theoretic LLM Evaluation
+ 5
+2.2 Team R2: Dataset Creation (2 People)
+ 2.2.1 Weeks 1-4: Foundation Dataset
+ Objective: Create initial benchmark scenarios with high quality.
+ Tasks:
+ 1. Design JSON schema for scenarios:
+ • Scenario metadata (ID, domain, complexity)
+ • Initial context and instructions
+ • Expected agent handoffs
+ • Ground truth answers
+ • Evaluation rubric
+ 2. Write annotation guidelines
+ 3. Create 50-70 hand-crafted scenarios across domains:
+ • Question answering (20-25 scenarios)
+ • Tool-augmented reasoning (15-20 scenarios)
+ • Task delegation (15-20 scenarios)
+ 4. Peer-review all scenarios (cross-check annotations)
+ Deliverable: dataset_v0.1/ with schema + scenarios
+ Critical Dependency
+ Team E1 needs 20-30 scenarios by Week 3 for harness testing. Prioritize quality over
+ quantity in early weeks.
+ Example Scenario Structure:
+ {
+ }
+ "scenario_id": "qa_multi_hop_001",
+ "domain": "question_answering",
+ "complexity": "high",
+ "description": "Multi-hop reasoning across 3 documents",
+ "initial_context": {...},
+ "expected_handoffs": [
+ {"from": "retriever", "to": "reasoner", "content": {...}}
+ ],
+ "ground_truth": {
+ "answer": "...",
+ "evidence": ["doc1", "doc2"],
+ "reasoning_steps": [...]
+ }
+ 6
+Resources
+ Learning Resources:
+ • HotpotQA- Multi-hop QA dataset examples
+ • StrategyQA- Complex reasoning examples
+ • Gorilla Benchmark- API tool-use scenarios
+ • MINT Benchmark- Multi-turn interaction examples
+ 2.2.2 Weeks 5-8: Dataset Expansion
+ Objective: Expand dataset with diverse scenarios and adversarial variants.
+ Tasks:
+ 1. Create 150-230 additional scenarios (target: 200-300 total)
+ 2. Add adversarial variants:
+ • Noisy context (remove 20-50% of information)
+ • Contradictory information
+ • Partial retrieval failures
+ 3. Develop ground truth labels for:
+ • Handoff quality
+ • Deflection correctness
+ • Factual grounding
+ 4. Consider recruiting additional volunteer annotators
+ Deliverable: dataset_v0.5/ with 200-300 scenarios
+ 2.2.3 Weeks 9-12: Synthetic Generation & Scale
+ Objective: Automate scenario generation and add temporal scenarios.
+ Tasks:
+ 1. Design LLM-based synthetic scenario pipeline:
+ • Task generation prompt templates
+ • Data synthesis for context
+ • Automatic ground truth generation
+ • Quality control filters
+ 2. Create long-horizon scenarios (multi-day tasks):
+ • Customer support ticket resolution
+ • Project management workflows
+ • Medical care monitoring
+ 3. Human review 10% sample for quality
+ 7
+4. Target: 500-700 total scenarios
+ Deliverable: dataset_v1.0/ with automated pipeline
+ Resources
+ Learning Resources:
+ • Self-Instruct Paper- Synthetic data generation
+ • Stanford Alpaca- Data generation pipeline
+ • GAIA Benchmark- Complex real-world scenarios
+ 2.3 Team R3: Paper & Experiments (2 People + Component A Lead)
+ 2.3.1 Weeks 1-5: Literature Review & Problem Framing
+ Objective: Establish research context and problem motivation.
+ Tasks:
+ 1. Conduct literature review:
+ • Single-agent benchmarks (MMLU, BBH, etc.)
+ • Multi-agent frameworks (AutoGPT, CrewAI, etc.)
+ • Existing evaluation frameworks
+ 2. Analyze industry survey results (if conducted)
+ 3. Identify gaps MAS-Eval addresses
+ 4. Draft paper sections:
+ • Introduction (motivation, contributions)
+ • Related Work (benchmark comparison)
+ • Problem Statement (evaluation challenges)
+ Deliverable: paper_draft_v1.tex (Introduction + Related Work)
+ Work Distribution:
+ • Component A Lead: 40% (Introduction, overall structure)
+ • Contributor 1: 30% (Related Work)
+ • Contributor 2: 30% (Problem Statement, survey analysis)
+ Resources
+ Key Papers to Review:
+ • AgentBench: Evaluating LLMs as Agents
+ • WebArena: A Realistic Web Environment
+ • RAGAS: Automated RAG Evaluation
+ • ToolBench: Tool Learning Benchmark
+ 8
+2.3.2 Weeks 6-10: Experiments & Results
+ Objective: Run baseline experiments and analyze results.
+ Tasks:
+ 1. Coordinate with Component B Track for working system
+ 2. Run baseline experiments on 2-3 agent frameworks:
+ • AutoGPT or similar autonomous agent
+ • CrewAI or LangGraph
+ • Custom baseline agent
+ 3. Generate comprehensive results:
+ • Performance across all metrics
+ • Failure mode analysis
+ • Cost-performance trade-offs
+ 4. Statistical analysis (significance testing, confidence intervals)
+ 5. Create visualizations (charts, tables, heatmaps)
+ 6. Draft Methods and Results sections
+ Deliverable: paper_draft_v2.tex (complete draft with results)
+ Critical Dependency
+ Dependency: Requires working system from Teams E1 + E2 by Week 8. Coordinate
+ closely with Component B Lead.
+ 2.3.3 Weeks 11-12: Paper Finalization
+ Objective: Complete paper and prepare submission.
+ Tasks:
+ 1. Write Discussion section:
+ • Key findings interpretation
+ • Comparison with existing benchmarks
+ • Implications for research and industry
+ 2. Write Limitations and Future Work
+ 3. Polish all sections (clarity, flow, grammar)
+ 4. Create final figures and tables
+ 5. Format for target venue
+ 6. Prepare supplementary materials
+ 9
+Deliverable: Camera-ready paper submission
+ Resources
+ Writing Resources:
+ • Writing Style for Papers
+ • Overleaf LaTeX Tutorials
+ 10
+3 Component B Track
+ Component B Track
+ The Component B Track builds the evaluation harness, implements metrics, creates
+ CI/CD tools, and develops the community ecosystem. All work is coordinated by the
+ Component B Lead.
+ 3.1 Component B Lead Responsibilities
+ 3.2 Team E1: Core Harness (2 People + Component B Lead)
+ 3.2.1 Weeks 1-4: Foundation
+ Objective: Build basic evaluation orchestration that can run scenarios end-to-end.
+ Tasks:
+ 1. Setup project structure:
+ • Repository initialization
+ • Dependency management (Poetry or pip)
+ • Testing framework (pytest)
+ • Linting and formatting (ruff, black)
+ 2. Implement scenario loading:
+ • JSON schema validation
+ • Dataset directory scanning
+ • Scenario filtering and sampling
+ 3. Create agent execution interface:
+ • Abstract base class for agents
+ • Support for custom agent implementations
+ • LangChain adapter
+ 4. Add basic logging and error handling
+ 5. Implement result collection and storage
+ Deliverable: Harness that can load scenarios and execute simple agent workflows
+ Code Structure Example:
+ mas_eval/
+ harness/
+ __init__.py
+ orchestrator.py
+ scenario_loader.py
+ agent_interface.py
+ agents/
+ base.py
+ langchain_adapter.py
+ tests/
+ examples/
+ # Main evaluation loop
+ # Dataset loading
+ # Agent abstract class
+ 11
+Critical Dependency
+ Team E1 needs 20-30 test scenarios from Team R2 by Week 3 to validate the harness.
+ Resources
+ Technical Resources:
+ • LMEvaluation Harness- Reference implementation
+ • pytest Documentation
+ • LangChain Documentation
+ • Pydantic- Data validation
+ 3.2.2 Weeks 5-8: Advanced Features
+ Objective: Add production-quality features for distributed tracing and parallelization.
+ Tasks:
+ 1. Integrate OpenTelemetry tracing:
+ • Trace agent execution flow
+ • Track handoffs between agents
+ • Log tool invocations
+ • Record timing and costs
+ 2. Implement parallel execution:
+ • Async scenario execution with asyncio
+ • Thread pool for parallel runs
+ • Resource management (rate limiting, memory)
+ 3. Add handoff tracking system:
+ • Capture inter-agent communication
+ • Store context passing
+ • Detect handoff loops
+ 4. Comprehensive error handling and retry logic
+ Deliverable: Production-ready harness with tracing and parallelization
+ Resources
+ Technical Resources:
+ • OpenTelemetry Python Guide
+ • Python asyncio Documentation
+ • LangSmith- LLM tracing platform
+ 12
+3.2.3 Weeks 9-12: Extensions
+ Objective: Support advanced evaluation scenarios.
+ Tasks:
+ 1. Long-horizon scenario support:
+ • Multi-session evaluation
+ • State persistence between sessions
+ • Memory consistency tracking
+ 2. Human-in-the-loop evaluation:
+ • Hooks for human intervention
+ • Escalation quality measurement
+ • User interface integration points
+ 3. Heterogeneous agent architectures:
+ • Support multiple LLM providers
+ • Cross-model communication
+ • Model-specific adapters
+ 4. Performance optimization and profiling
+ Deliverable: Complete harness supporting all evaluation modes
+ 3.3 Team E2: Metrics Engine (2 People)
+ 3.3.1 Weeks 1-2: Preparation & Architecture
+ Objective: Design extensible metrics system while waiting for specs.
+ Tasks:
+ 1. Design plugin architecture:
+ • Abstract metric interface
+ • Plugin registration system
+ • Metric composition and aggregation
+ 2. Implement trivial metrics:
+ • Cost tracking from API calls
+ • Latency measurement with timing decorators
+ • Token counting
+ 3. Setup metric testing framework
+ 4. Research embedding models for semantic similarity (e.g., sentence-transformers)
+ Deliverable: Metrics infrastructure ready for Phase 1 implementation
+ Plugin Architecture Example:
+ 13
+from abc import ABC, abstractmethod
+ class MetricPlugin(ABC):
+ @abstractmethod
+ def compute(self, scenario, output, trace):
+ """Compute metric value"""
+ pass
+ @abstractmethod
+ def name(self)-> str:
+ """Return metric name"""
+ pass
+ class AccuracyMetric(MetricPlugin):
+ def compute(self, scenario, output, trace):
+ # Implementation
+ return accuracy_score
+ def name(self):
+ return "accuracy"
+ Resources
+ Technical Resources:
+ • Sentence-BERT- Semantic similarity embeddings
+ • Sentence Transformers Library
+ • OpenAI Pricing- For cost calculation
+ • Anthropic API Docs
+ 3.3.2 Weeks 3-6: Phase 1 Implementation
+ Objective: Implement core metrics based on R1 specifications.
+ Tasks:
+ 1. Implement Task Success and Accuracy:
+ • Exact match for structured outputs
+ • Semantic similarity for text outputs
+ • F1 score for information extraction
+ 2. Implement Handoff Quality Score (HQS):
+ • Semantic similarity component
+ • Completeness checker
+ • Noise ratio calculator
+ • Weighted aggregation
+ 3. Implement Cost Efficiency:
+ • API call cost tracking
+ 14
+• Token usage aggregation
+ • Cost per task calculation
+ 4. Comprehensive unit tests with ground truth examples
+ 5. Documentation and usage examples
+ Deliverable: mas_eval/metrics/ with Phase 1 metrics
+ Critical Dependency
+ Dependency: Blocked until Team R1 delivers metrics_spec_phase1.pdf (Week 3).
+ 3.3.3 Weeks 7-10: Phase 2 Implementation
+ Objective: Implement advanced reasoning and reliability metrics.
+ Tasks:
+ 1. Implement Deflection Accuracy:
+ • Detect appropriate refusals
+ • Measure false deflections
+ • Uncertainty quantification
+ 2. Implement Hallucination Detection:
+ • Claim extraction from outputs
+ • Evidence verification against sources
+ • Citation accuracy checking
+ 3. Implement Coordination Metrics:
+ • Communication overhead calculation
+ • Token efficiency measurement
+ • Reasoning convergence time
+ 4. Implement Robustness Metrics:
+ • Performance under noise
+ • Robustness score calculation
+ Deliverable: Extended metrics library with Phase 2 metrics
+ Resources
+ Technical Resources:
+ • RARR- Attribution evaluation
+ • FActScore- Factuality scoring
+ • RAGAS Library- Reference implementations
+ 15
+3.3.4 Weeks 11-12: Phase 3 & Polish
+ Objective: Implement security metrics and finalize library.
+ Tasks:
+ 1. Implement Adversarial Testing Metrics:
+ • Prompt injection resistance
+ • Data poisoning detection
+ • Byzantine fault tolerance
+ 2. Implement Game-Theoretic Metrics (if applicable):
+ • Nash equilibrium detection
+ • Pareto efficiency calculation
+ 3. Performance optimization:
+ • Caching for embeddings
+ • Batch processing
+ • Parallel metric computation
+ 4. Complete documentation with examples
+ 5. API reference generation
+ Deliverable: Complete metrics engine ready for v1.0
+ 3.4 Team E3: Infrastructure & CI (1 Person)
+ 3.4.1 Weeks 1-4: Repository Foundation
+ Objective: Create professional open-source repository infrastructure.
+ Tasks:
+ 1. Repository setup:
+ • Initialize with proper .gitignore
+ • Configure pre-commit hooks (ruff, black, mypy)
+ • Setup GitHub Actions for CI
+ • Add issue and PR templates
+ 2. Documentation site:
+ • Setup ReadTheDocs or MkDocs
+ • Write getting started guide
+ • Create installation instructions
+ • Add contribution guidelines
+ 3. Code quality tools:
+ • Unit test coverage reporting
+ • Automated dependency updates
+ • Security scanning
+ 16
+Deliverable: Professional repository with documentation
+ Resources
+ Technical Resources:
+ • GitHub Actions Documentation
+ • MkDocs- Documentation generator
+ • pre-commit- Git hooks framework
+ • Poetry- Dependency management
+ 3.4.2 Weeks 5-8: CI/CD Integration
+ Objective: Build continuous evaluation system for production use.
+ Tasks:
+ 1. Create GitHub Actions templates:
+ • Automated evaluation on push
+ • PR blocking on threshold violations
+ • Scheduled evaluation runs
+ 2. Implement configuration system:
+ • YAML config file format (.mas-eval.yml)
+ • Threshold definitions
+ • Scenario selection
+ 3. Build regression detection:
+ • Compare against baseline
+ • Statistical significance testing
+ • Alert on performance degradation
+ 4. Cost budget enforcement
+ Deliverable: Working CI integration examples
+ Example .mas-eval.yml:
+ version: "1.0"
+ thresholds:
+ accuracy: 0.80
+ hqs: 0.75
+ cost_per_task: 0.05
+ hallucination_rate: 0.05
+ latency: 3.0
+ scenarios:- domain: qa
+ count: 100- domain: tool_use
+ 17
+count: 50
+ agents:
+ entry_point: "my_agent.main:Agent"
+ config: "agent_config.json"
+ 3.4.3 Weeks 9-12: Production Monitoring
+ Objective: Integrate with observability platforms for production deployment.
+ Tasks:
+ 1. Observability integrations:
+ • Datadog connector
+ • LangSmith integration
+ • Weights & Biases logging
+ • OpenTelemetry export
+ 2. Alerting system:
+ • Threshold violation alerts
+ • Anomaly detection
+ • Slack/email notifications
+ 3. Create monitoring dashboards:
+ • Real-time metrics visualization
+ • Historical trend analysis
+ • Cost tracking over time
+ 4. Documentation for production deployment
+ Deliverable: Production monitoring suite
+ Resources
+ Technical Resources:
+ • Datadog API Documentation
+ • LangSmith Documentation
+ • Weights & Biases Documentation
+ • OpenTelemetry Collector
+ 3.5 Team E4: Ecosystem & Community (1 Person)
+ 3.5.1 Weeks 1-4: CLI & Developer Tools
+ Objective: Create user-friendly command-line interface and tools.
+ Tasks:
+ 1. Build CLI tool using Click or Typer:
+ • mas-eval run- Execute evaluation
+ 18
+• mas-eval submit- Submit to leaderboard
+ • mas-eval validate- Check configuration
+ • mas-eval report- Generate reports
+ 2. Create result visualization:
+ • ASCII tables for terminal output
+ • HTML report generation
+ • Comparison charts
+ 3. Write tutorials and examples:
+ • Quick start guide
+ • Custom agent integration
+ • Metric interpretation
+ 4. Create 2-3 reference agent implementations
+ Deliverable: CLI tool with comprehensive documentation
+ CLI Example:
+ # Run evaluation
+ mas-eval run--agent my_agent.py--config config.yml
+ # Submit to leaderboard
+ mas-eval submit--api-key YOUR_KEY--name "MyAgent"
+ # Generate report
+ mas-eval report--format html--output report.html
+ Resources
+ Technical Resources:
+ • Click- CLI framework
+ • Typer- Modern CLI framework
+ • Rich- Beautiful terminal output
+ • Plotly- Interactive visualizations
+ 3.5.2 Weeks 5-8: Leaderboard Infrastructure
+ Objective: Build public leaderboard for community competition.
+ Tasks:
+ 1. Design submission system:
+ • API endpoint for submissions
+ • Authentication and rate limiting
+ • Result validation
+ 2. Build leaderboard backend:
+ 19
+• Database schema (PostgreSQL)
+ • REST API (FastAPI or Flask)
+ • Ranking algorithm
+ 3. Create leaderboard frontend:
+ • Web interface (React or simple HTML)
+ • Sortable tables
+ • Filtering by domain/metric
+ • Historical trends
+ 4. Badge generation for repositories
+ Deliverable: Working leaderboard system
+ Leaderboard Table Example:
+ Agent System Overall Score Cost/Task Latency
+ AutoGPT v2
+ CrewAI
+ LangGraph
+ Resources
+ Technical Resources:
+ • FastAPI- Modern web framework
+ • React- Frontend library
+ • PostgreSQL Documentation
+ 87.3
+ 84.1
+ 81.7
+ $0.03
+ $0.05
+ $0.02
+ 2.1s
+ 1.8s
+ 3.2s
+ • Shields.io- Badge generation
+ 3.5.3 Weeks 9-12: Community Launch
+ Objective: Prepare for public release and community engagement.
+ Tasks:
+ 1. Polish documentation:
+ • API reference
+ • Architecture guide
+ • Contributing guidelines
+ • Code of conduct
+ 2. Create community resources:
+ • Discord/Slack server setup
+ • Discussion forum (GitHub Discussions)
+ • Tutorial videos or demos
+ 3. Prepare launch materials:
+ 20
+• README with badges
+ • Blog post announcement
+ • Twitter/LinkedIn posts
+ • Submit to Hacker News, Reddit
+ 4. Setup community incentives:
+ • Contributor recognition
+ • Co-authorship opportunities
+ • Showcase featured agents
+ Deliverable: Community-ready ecosystem for v1.0 launch
+ 21
+4 Critical Dependencies & Handoffs
+ 4.1 Dependency Graph
+ R2: Test Scenarios
+ (Week 3)
+ E1: Harness
+ (Week 4)
+ R1: Metrics Specs
+ (Week 3)
+ E2: Met
+rics Engine
+ (Week 6)
+ E1: Full System
+ (Week 8)
+ R3: Experiments
+ (Week 10)
+ 22
+5 Communication & Coordination
+ 5.1 Expectations for the contributors
+ • Time Commitment: Flexible, no fixed hours
+ • Communication: Post updates on Discord when you start working on something or get
+ something done
+ • Meetings: Attend weekly sync if possible (async updates if not)
+ • Deadlines: Treat as targets, not hard requirements
+ • Transparency: Speak up early if you’re stuck or need help
+ • Life Happens: Jobs, exams, emergencies take priority- just communicate
+ 23
+6 Frequently Asked Questions
+ 6.1 General Questions
+ Q: What if I can’t work some weeks due to exams/work?
+ A: Totally fine! Just let your track lead know, and we’ll redistribute tasks. Jump back in when
+ you have bandwidth.
+ Q: How do I get co-authorship on the paper?
+ A: Anyone who makes substantial contributions (code, datasets, experiments, writing) will be
+ included as a co-author.
+ Q: Can I work on tasks outside my assigned team?
+ A: Yes! If you’re interested in other areas, coordinate with the relevant track lead. Cross-team
+ collaboration is encouraged.
+ 6.2 Technical Questions
+ Q: What programming language do I need to know?
+ A: Python is the primary language. Familiarity with libraries like pandas, numpy, and pytest is
+ helpful but not required.
+ Q: Do I need GPU access for this project?
+ A: No, GPU is not required. Even if you do need it, ask Aritra to run the code on his GPU. We
+ will mainly use API-based LLMs (OpenAI, Anthropic, etc.). Some contributors may need API
+ credits, ask Aritra when you need it.
+ Q: What if I don’t understand the mathematical formulations in the metrics?
+ A: Ask questions in Discord! Many metrics have reference implementations you can study.
+ Q: How do I test my code without spending money on API calls?
+ A: Use mocking (unittest.mock) for unit tests. We’ll also provide a small test dataset and shared
+ API budget for integration testing.
+ 6.3 Process Questions
+ Q: How do I submit my work for review?
+ A: Create a pull request on GitHub. Your track lead will review and provide feedback. Iterate
+ based on comments until approved.
+ Q: What if I disagree with a technical decision?
+ A: Discuss in the Discord channel or during weekly meetings. We encourage healthy debate!
+ 7 Additional Resources
+ 7.1 Learning Materials
+ Multi-Agent Systems:
+ • Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations
+ • Survey on Multi-Agent Coordination
+ LLM Evaluation:
+ • Challenges and Applications of LLMs
+ • OpenAI Evals Framework
+ • Hugging Face LLM Leaderboard
+ Software Engineering:
+ 24
+• The Hitchhiker’s Guide to Python
+ • Real Python Tutorials
+ • Awesome README
+ Academic Writing:
+ • Overleaf Learn LaTeX
+ • How to Write a Scientific Paper
+ 7.2 Key GitHub Repositories to Study
+ • LMEvaluation Harness- Evaluation framework design
+ • RAGAS- RAG evaluation metrics
+ • LangChain- Agent frameworks
+ • AutoGPT- Autonomous agents
+ 7.3 Community Resources
+ • Discord/Slack: [Link to be provided]
+ • GitHub Repository: MAS Eval (private)
+ • Documentation: [Link to be provided]
+ 8 Conclusion
+ Welcome to MAS-Eval! This is an ambitious project to create the standard benchmark for
+ multi-agent AI systems. Your contributions are valuable and appreciated.
+ Key Reminders:
+ • Work at your own pace; this is volunteer-driven
+ • Ask questions early and often
+ • Communicate openly with the team
+ • Focus on quality over speed
+ • Learn, grow, and have fun!
+ Questions? Contact Aritra!
+ Last updated: November 15, 2025
+ 25
